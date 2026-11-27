@@ -1,0 +1,564 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>名片本</title><link rel="icon" href="icon.png?v=1"><link rel="apple-touch-icon" href="icon.png?v=1"><meta name="apple-mobile-web-app-title" content="名片本"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3f8f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a17" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* 11/27 他選「2 薄荷圓潤」（同手機第二大腦）：白底淡薄荷、膠囊按鈕、軟圓角、線條圖示 */
+:root{
+  --bg:#f3f8f6;--sf:#ffffff;--sf2:#e6f2ed;--ln:#dcebe5;--ink:#163029;--tx:#3a524b;--mu:#6f8780;
+  --pri:#1f8a70;--onpri:#ffffff;--acc:#e07b2e;
+  --ok:#1f8a70;--okbg:#dff3ea;--bad:#d4553a;--badbg:#fde8e2;--warn:#a8700f;--warnbg:#fbf0d9;
+  --t1:#2f6fb5;--t1b:#e3eefb;--t2:#8a5a1f;--t2b:#f8ecd9;--t3:#1f8a70;--t3b:#dff3ea;--t4:#0f7f95;--t4b:#ddf2f6;
+  --t5:#b0452f;--t5b:#fbe5df;--t6:#4f6b2a;--t6b:#e9f1dc;--t7:#5d7a72;--t7b:#eef4f1;
+  --shadow:rgba(20,60,50,.07);
+  --ff:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--fn:"Manrope","Noto Sans TC",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0f1a17;--sf:#16241f;--sf2:#1d2f29;--ln:#263a33;--ink:#e6f2ed;--tx:#c3d6cf;--mu:#8aa39b;
+  --pri:#3fb08f;--onpri:#06231a;--acc:#f0a060;
+  --ok:#5cc8a4;--okbg:#173a2e;--bad:#f08a72;--badbg:#3a1f19;--warn:#e7b65a;--warnbg:#382c12;
+  --t1:#8cb8ec;--t1b:#1b2c40;--t2:#e2b77a;--t2b:#382a17;--t3:#5cc8a4;--t3b:#173a2e;--t4:#6fcfe0;--t4b:#143238;
+  --t5:#f09a85;--t5b:#3a1f19;--t6:#b2cf86;--t6b:#24301a;--t7:#9fb8b0;--t7b:#1d2f29;
+  --shadow:rgba(0,0,0,.3);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--ff);font-size:16px;line-height:1.6}
+body{padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+.wrap{max-width:760px;margin:0 auto}
+svg{width:20px;height:20px;flex:none}
+header{display:flex;align-items:center;gap:12px;margin:6px 2px 16px}
+header .logo{width:46px;height:46px;border-radius:14px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;box-shadow:0 1px 3px var(--shadow)}
+header .logo svg{width:26px;height:26px}
+h1{margin:0;font-size:22px;color:var(--ink);font-weight:700;letter-spacing:.02em}
+header p{margin:0;font-size:13px;color:var(--mu)}
+header .n{margin-left:auto;font-family:var(--fn);font-weight:800;font-size:22px;color:var(--ink);text-align:right;line-height:1.1}
+header .n small{display:block;font-family:var(--ff);font-size:12px;font-weight:400;color:var(--mu)}
+.shoot{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:999px;
+  border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--onpri);font-weight:700}
+.btn.big{flex:1;height:58px;font-size:17px;border-radius:18px}
+.btn.big svg{width:24px;height:24px}
+.btn.danger{color:var(--bad);background:transparent;border-color:transparent}
+.btn:disabled{opacity:.5}
+.btn:active{transform:scale(.97)}
+.note{min-height:22px;margin:8px 4px 0;font-size:14px;color:var(--mu)}
+.note.ok{color:var(--ok)} .note.bad{color:var(--bad)}
+.search{display:flex;align-items:center;gap:8px;margin-top:18px;background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:0 16px;height:46px}
+.search svg{color:var(--mu)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none;min-width:0}
+.filters{display:flex;gap:6px;overflow-x:auto;margin:10px -16px 4px;padding:2px 16px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:999px;font-size:13.5px;font-weight:500;border:1px solid transparent;white-space:nowrap}
+.filters .chip{background:var(--sf);border-color:var(--ln);color:var(--tx);cursor:pointer;height:34px}
+.filters .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tg0{background:var(--t1b);color:var(--t1)} .tg1{background:var(--t2b);color:var(--t2)} .tg2{background:var(--t3b);color:var(--t3)}
+.tg3{background:var(--t4b);color:var(--t4)} .tg4{background:var(--t5b);color:var(--t5)} .tg5{background:var(--t6b);color:var(--t6)} .tg6{background:var(--t7b);color:var(--t7)}
+.list{display:grid;gap:10px;margin-top:10px}
+@media (min-width:720px){.list{grid-template-columns:1fr 1fr}}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px;cursor:pointer;box-shadow:0 1px 3px var(--shadow);text-align:left;font:inherit;color:inherit;width:100%}
+.item .th{width:78px;height:50px;border-radius:8px;flex:none;background:var(--sf2);overflow:hidden}
+.item .th img{width:100%;height:100%;object-fit:cover;display:block}
+.item .bd{flex:1;min-width:0}
+.item .nm{color:var(--ink);font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .nm small{font-weight:400;color:var(--mu);font-size:13px;margin-left:6px}
+.item .co{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .mt{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--mu);flex-wrap:wrap}
+.item .mt .chip{padding:0 8px;font-size:12px}
+.item.todo{border-left:4px solid var(--acc)}
+.empty{color:var(--mu);font-size:14px;text-align:center;padding:28px 10px}
+input[type=file]{display:none}
+/* 編輯面板 */
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;display:none;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+.sheet.on{display:block}
+.sheet .in{max-width:620px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.bar h2{margin:0;font-size:18px;color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon{width:44px;height:44px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.photos{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.photos img{height:170px;max-width:85vw;border-radius:12px;border:1px solid var(--ln);object-fit:contain;background:var(--sf2);cursor:zoom-in}
+.photos .addp{height:170px;min-width:110px;border-radius:12px;border:1.5px dashed var(--ln);background:transparent;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:inherit;font-size:14px;cursor:pointer}
+.sec{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:6px 14px;margin-top:12px;box-shadow:0 1px 3px var(--shadow)}
+.sec h3{font-size:13px;color:var(--mu);font-weight:500;margin:8px 0 2px}
+.fld{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--ln);min-height:50px}
+.fld:last-child{border-bottom:0}
+.fld label{width:64px;flex:none;font-size:13.5px;color:var(--mu)}
+.fld input,.fld textarea{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none;padding:12px 0}
+.fld textarea{min-height:90px;resize:vertical}
+.fld a{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;color:var(--pri);background:var(--sf2);flex:none}
+.fld a svg{width:18px;height:18px}
+.fld.col{flex-direction:column;align-items:stretch;gap:0}
+.fld.col label{width:auto;padding-top:10px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;padding:10px 0 12px}
+.tags button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;font-size:14.5px;cursor:pointer}
+.tags button.on{border-color:transparent;font-weight:700;color:var(--sf)}
+.tags .on.tg0{background:var(--t1)} .tags .on.tg1{background:var(--t2)} .tags .on.tg2{background:var(--t3)} .tags .on.tg3{background:var(--t4)}
+.tags .on.tg4{background:var(--t5)} .tags .on.tg5{background:var(--t6)} .tags .on.tg6{background:var(--t7)}
+details{margin-top:12px;font-size:13.5px;color:var(--mu)}
+details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:6px 0 0;color:var(--tx)}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:11;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+  border-top:1px solid var(--ln);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);display:none}
+.foot.on{display:block}
+.foot .in{max-width:620px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.foot .msg{flex:1;font-size:13.5px;color:var(--mu);min-width:0}
+.foot .msg.ok{color:var(--ok)} .foot .msg.bad{color:var(--bad)}
+.foot .btn.pri{padding:0 26px}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;place-items:center;padding:16px}
+.zoom.on{display:grid}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.busy{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);display:none;place-items:center;font-size:16px;color:var(--ink)}
+.busy.on{display:grid}
+.busy div{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:18px 24px;box-shadow:0 4px 20px var(--shadow);display:flex;gap:10px;align-items:center}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--sf2);border-top-color:var(--pri);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--warnbg);color:var(--warn);font-size:14.5px}
+.trashw{margin-top:22px}
+.trashw summary{cursor:pointer;font-size:14px;color:var(--mu);padding:6px 4px}
+.tr{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 8px 8px 14px;margin-top:8px}
+.tr .bd{flex:1;min-width:0;font-size:14.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr b{color:var(--ink)} .tr small{margin-left:8px;color:var(--mu)} .tr .btn{height:38px}
+</style></head><body><div class="wrap">
+<header><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2" /> <path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /> <path d="M8 2v2" /> <circle cx="12" cy="11" r="3" /> <rect x="3" y="4" width="18" height="18" rx="2" /></svg></div><div><h1>名片本</h1><p>客戶名片拍了就存，家裡 iMac 自動讀字</p></div>
+  <div class="n" id="count">–<small>張名片</small></div></header>
+
+<div class="shoot">
+  <label class="btn pri big" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg>拍名片</label>
+  <label class="btn big" for="alb" style="flex:0 0 auto;padding:0 18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg>相簿</label>
+</div>
+<input type="file" id="cam" accept="image/*" capture="environment">
+<input type="file" id="alb" accept="image/*" multiple>
+<input type="file" id="back" accept="image/*" capture="environment">
+<div class="note" id="note"></div>
+
+<div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input id="q" type="search" placeholder="搜姓名、公司、在哪認識、合作案、備註…" autocomplete="off"></div>
+<div class="filters" id="filters"></div>
+<div class="list" id="list"><div class="empty">讀取中…</div></div>
+<details class="trashw" id="trashw" style="display:none"><summary>最近刪除（<span id="trashn">0</span>）</summary><div id="trash"></div></details>
+</div>
+
+<div class="sheet" id="sheet"><div class="in">
+  <div class="bar"><button class="icon" id="close" aria-label="回名片本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><h2 id="stitle">名片</h2></div>
+  <div class="photos" id="photos"></div>
+  <div class="wait" id="wait" style="display:none"></div>
+  <div class="sec"><h3>名片上的資料</h3><div id="fields"></div></div>
+  <div class="sec"><h3>備註紀錄</h3>
+    <div class="fld col"><label>客戶類型</label><div class="tags" id="tags"></div></div>
+    <div class="fld"><label for="met">在哪認識</label><input id="met" list="metl" placeholder="例：某某媒體團、記者會"></div>
+    <div class="fld"><label for="case">合作案</label><input id="case" list="casel" placeholder="對應的合作案名稱"></div>
+    <div class="fld col"><label for="memo">備註</label><textarea id="memo" placeholder="聊了什麼、要追的事、對方的喜好…"></textarea></div>
+  </div>
+  <details id="raw"><summary>名片上讀到的全部文字</summary><pre id="ocr"></pre></details>
+  <div style="margin-top:18px;text-align:center"><button class="btn danger" id="del" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>刪掉這張名片</button></div>
+  <datalist id="metl"></datalist><datalist id="casel"></datalist>
+</div></div>
+<div class="foot" id="foot"><div class="in"><div class="msg" id="fmsg"></div><button class="btn pri" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>存檔</button></div></div>
+<div class="zoom" id="zoom"><img alt=""></div>
+<div class="busy" id="busy"><div><span class="spin"></span><span id="busyt">處理中…</span></div></div>
+
+<!-- 2026-11-27 名片本手機版（GitHub Pages）專用：kafu_cards_sync.py 把這段插在主程式前面。
+     資料在私人 repo kafutw/namecards-data，手機第一次貼通行碼（fine-grained token，只能讀寫那一個 repo）存在手機裡；
+     讀：cards.json＋photos/＋thumbs/；寫：每個動作丟成 inbox/<時間>.json（照片先傳 inbox/<時間>-<n>.jpg），
+     iMac 每分鐘用同一套 kafu_cards.api 套用（轉正＋讀字）再推回來。三個人同一套，各自一組通行碼。 -->
+<style>
+.gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:14vh 16px 16px}
+.gate .gb{width:100%;max-width:440px;background:var(--sf);border:1px solid var(--ln);border-radius:22px;padding:26px 22px;box-shadow:0 10px 30px var(--shadow)}
+.gate .lg{width:52px;height:52px;border-radius:16px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;margin-bottom:12px}
+.gate h2{font-size:22px;margin:0 0 8px;color:var(--ink)}
+.gate p{margin:0 0 16px;font-size:15px;line-height:1.65;color:var(--tx)}
+.gate input{width:100%;border:1px solid var(--ln);border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);outline:none}
+.gate input:focus{border-color:var(--pri)}
+.gate button{margin-top:12px;width:100%;border:0;border-radius:999px;height:52px;font:inherit;font-size:17px;font-weight:700;background:var(--pri);color:var(--onpri)}
+.gate .gm{margin:12px 0 0;color:var(--bad);font-size:14.5px;min-height:1em}
+.ghs{margin:10px 4px 0;font-size:14px;color:var(--mu);display:none}
+.ghs.warn{color:var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:12px}
+</style>
+<script>
+var GH = {repo:'kafutw/namecards-data', tk:'', q:[], applied:[], synced:'', errs:[], blob:{}, got:{}, jobs:[], run:0, wn:0, seen:{}};
+var GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
+GH.tk = ls('kafu-cards-tk') || '';
+try{ GH.q = JSON.parse(ls('kafu-cards-q') || '[]') || []; }catch(e){ GH.q = []; }
+function ghSaveQ(){ ls('kafu-cards-q', JSON.stringify(GH.q)); }
+function b64(s){ var b = new TextEncoder().encode(s), x = ''; for(var i = 0; i < b.length; i++) x += String.fromCharCode(b[i]); return btoa(x); }
+function p2(n, w){ return String(n).padStart(w || 2, '0'); }
+// 名片編號跟 iMac 同格式（20261127-213015-123），手機先自己給，之後改備註、加背面都認這個號碼
+function newId(){ var d = new Date(); return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'-'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds())+'-'+p2(d.getMilliseconds(), 3); }
+function ghApi(path, opt){
+  opt = opt || {};
+  var h = {'Authorization':'Bearer '+GH.tk, 'X-GitHub-Api-Version':'2022-11-28', 'Accept':opt.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json'};
+  return fetch('https://api.github.com/repos/'+GH.repo+'/'+path+(opt.method ? '' : '?t='+Date.now()),
+               {method:opt.method || 'GET', headers:h, cache:'no-store', body:opt.body ? JSON.stringify(opt.body) : undefined})
+    .then(function(r){
+      if(r.status === 401){ ghGate('通行碼失效或已經被停用，請重新貼一次'); throw new Error('通行碼失效'); }
+      if(r.status === 404 && !opt.method) throw new Error(opt.quiet ? '' : '讀不到名片本（通行碼可能沒勾到 namecards-data 這個 repo）');
+      if(r.status === 403 || r.status === 404) throw new Error('這組通行碼沒有寫入權限（Contents 要選 Read and write）');
+      if(r.status === 409 || r.status === 422) throw new Error('#retry');
+      if(!r.ok) throw new Error('GitHub 回 '+r.status+'，等一下再試');
+      return opt.blob ? r.blob() : opt.raw ? r.text() : r.json();
+    }, function(){ throw new Error('沒有網路，沒連上'); });
+}
+function ghPut(path, b64s, msg){
+  var go = function(n){ return ghApi('contents/'+path, {method:'PUT', body:{message:msg, content:b64s}}).catch(function(e){
+    if(e.message === '#retry' && n < 3) return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return go(n + 1); });
+    throw e.message === '#retry' ? new Error('GitHub 忙線，再按一次') : e; }); };
+  return go(0);
+}
+// ── iMac 有沒有開：上次同步超過 75 分鐘，或丟出去的東西超過 2 分半還沒被套用 ──
+function imacOff(){ return !!GH.synced && Date.now() - new Date(GH.synced.replace(' ', 'T')).getTime() > 75 * 6e4; }
+function waitMsg(t){ return (imacOff() || Date.now() - t > 150e3) ? '等 iMac 開機再辨識' : 'iMac 辨識中，大約一分鐘…'; }
+function cl(x){ return JSON.parse(JSON.stringify(x)); }
+// 先在手機上把結果算出來（跟 kafu_cards.api 同樣的動作），iMac 套用後再以 cards.json 為準
+function mk(req, t, c){
+  if(req.op === 'add'){
+    var f = {}; F.forEach(function(x){ f[x[0]] = ''; });
+    return {id:req.id, t:t / 1000, u:t / 1000, photos:req.images.map(function(_, i){ return i + 1; }), f:f, met:'', tags:[], 'case':'', note:'', ocr:'', pv:{}, wait:waitMsg(t)};
+  }
+  if(!c) return null;
+  c = cl(c);
+  if(req.op === 'photo'){ c.photos = (c.photos || []).concat([req.n]); c.wait = waitMsg(t); }
+  if(req.op === 'save'){
+    if(req.f) for(var k in req.f) c.f[k] = req.f[k];
+    ['met', 'case', 'note', 'tags'].forEach(function(k){ if(k in req) c[k] = req[k]; });
+  }
+  c.u = t / 1000;
+  return c;
+}
+function replay(x, cards, trash){
+  var r = x.req, i = cards.findIndex(function(c){ return c.id === r.id; }), j = trash.findIndex(function(c){ return c.id === r.id; });
+  if(r.op === 'add'){ if(i < 0 && j < 0) cards.unshift(mk(r, x.t)); }
+  else if(r.op === 'photo' || r.op === 'save'){ if(i >= 0 && !(r.op === 'photo' && (cards[i].photos || []).indexOf(r.n) >= 0)) cards[i] = mk(r, x.t, cards[i]); }
+  else if(r.op === 'del'){ if(i >= 0){ var g = cards.splice(i, 1)[0]; g.dt = x.t / 1000; trash.unshift(g); } }
+  else if(r.op === 'restore'){ if(j >= 0){ var b = trash.splice(j, 1)[0]; delete b.dt; cards.unshift(b); } }
+}
+function ghList(){
+  return ghApi('contents/cards.json', {raw:true}).then(function(t){
+    var j = JSON.parse(t), now = Date.now();
+    GH.applied = j.applied || []; GH.synced = j.synced || ''; GH.errs = j.errors || [];
+    GH.q.forEach(function(x){                     // 我丟的被 iMac 退回來：講一聲
+      if(GH.applied.indexOf(x.n) < 0) return;
+      var e = GH.errs.filter(function(e){ return e.n === x.n; })[0];
+      if(e) say('有一筆沒存成功：'+e.msg, 'bad');
+    });
+    GH.q = GH.q.filter(function(x){ return GH.applied.indexOf(x.n) < 0 && now - x.t < 7 * 864e5; }); ghSaveQ();
+    var cards = j.cards || [], trash = j.trash || [];
+    GH.q.forEach(function(x){ replay(x, cards, trash); });
+    cards.sort(function(a, b){ return (b.t || 0) - (a.t || 0); });
+    return {ok:true, cards:cards, trash:trash, tags:j.tags || TAGS};
+  });
+}
+async function ghCall(b){
+  if(!GH.tk){ ghGate(); throw new Error('還沒貼通行碼'); }
+  if(b.op === 'list') return ghList();
+  var t = Date.now(), base = t+'-'+Math.random().toString(36).slice(2, 8), req = {op:b.op, id:b.id, at:t};
+  var c = ALL.filter(function(x){ return x.id === b.id; })[0] || TR.filter(function(x){ return x.id === b.id; })[0];
+  if(b.op !== 'add' && !c) throw new Error('找不到這張名片，可能別人刪掉了');
+  if(b.op === 'add'){
+    req.id = newId(); req.images = [];
+    for(var k = 0; k < b.images.length; k++){
+      var p = 'inbox/'+base+'-'+(k + 1)+'.jpg';
+      await ghPut(p, b.images[k].split(',')[1], 'card photo');
+      req.images.push(p);
+      GH.blob['photos/'+req.id+'-'+(k + 1)+'.jpg|'] = b.images[k];
+      if(!k) GH.blob['thumbs/'+req.id+'.jpg|'] = b.images[k];
+    }
+  } else if(b.op === 'photo'){
+    req.n = Math.max.apply(null, [0].concat(c.photos || [])) + 1;
+    req.image = 'inbox/'+base+'-1.jpg';
+    await ghPut(req.image, b.image.split(',')[1], 'card photo');
+    GH.blob['photos/'+b.id+'-'+req.n+'.jpg|'] = b.image;
+  } else if(b.op === 'save'){
+    ['f', 'met', 'case', 'note', 'tags'].forEach(function(k){ if(k in b) req[k] = b[k]; });
+  }
+  await ghPut('inbox/'+base+'.json', b64(JSON.stringify(req)), 'cards '+b.op);
+  GH.q.push({n:base+'.json', t:t, req:req}); ghSaveQ(); GH.wn = 0;
+  setTimeout(function(){ ghStatus(); ghWatch(); }, 0);
+  var off = imacOff();
+  if(b.op === 'add') return {ok:true, card:mk(req, t), msg:off ? '照片傳上去了，等 iMac 開機再辨識；備註可以先填' : '照片傳上去了，iMac 一分鐘內讀好字會自動填進來，備註可以先填'};
+  if(b.op === 'photo') return {ok:true, card:mk(req, t, c), msg:'加好了'};
+  if(b.op === 'save') return {ok:true, card:mk(req, t, c), msg:'存好了'};
+  if(b.op === 'del') return {ok:true, msg:'刪掉了，最下面「最近刪除」救得回來'};
+  var r = cl(c); delete r.dt; return {ok:true, card:r, msg:'救回來了'};
+}
+// ── 照片：私人 repo 要帶通行碼讀，讀到的放手機快取，下次不用再下載 ──
+function ver(id, n){ var c = ALL.filter(function(x){ return x.id === id; })[0] || TR.filter(function(x){ return x.id === id; })[0]; return ((c && c.pv) || {})[n] || ''; }
+function ghPH(id, n){ return 'src="'+GIF+'" data-ph="photos/'+id+'-'+n+'.jpg" data-v="'+ver(id, n)+'"'; }
+function ghTH(c){ return 'src="'+GIF+'" data-ph="thumbs/'+c.id+'.jpg" data-v="'+((c.pv || {}).t || '')+'"'; }
+function hyd(im){
+  var key = im.dataset.ph+'|'+im.dataset.v;
+  if(GH.blob[key]){ im.src = GH.blob[key]; return; }
+  if(!im.dataset.v){ var loc = GH.blob[im.dataset.ph+'|']; if(loc) im.src = loc; return; }   // 還沒進 repo（iMac 還沒套用）
+  (GH.got[key] = GH.got[key] || ghFetch(im.dataset.ph, im.dataset.v)).then(function(u){
+    if(u){ GH.blob[key] = u; document.querySelectorAll('img[data-ph="'+im.dataset.ph+'"][data-v="'+im.dataset.v+'"]').forEach(function(x){ x.src = u; }); }
+    else delete GH.got[key];
+  });
+}
+function ghFetch(ph, v){
+  var url = 'https://namecards.cache/'+ph+'?v='+v, box = null;
+  return new Promise(function(res){ GH.jobs.push(res); pump(); }).then(function(){
+    return (window.caches ? caches.open('kafu-cards').then(function(c){ box = c; return c.match(url); }).catch(function(){ return null; }) : Promise.resolve(null));
+  }).then(function(hit){
+    if(hit) return hit.blob();
+    return ghApi('contents/'+ph, {raw:true, blob:true, quiet:true}).then(function(bl){
+      if(box) box.put(url, new Response(bl, {headers:{'Content-Type':'image/jpeg'}})).catch(function(){});
+      return bl;
+    });
+  }).then(function(bl){ return URL.createObjectURL(bl); }, function(){ return null; })
+    .then(function(u){ GH.run--; pump(); return u; });
+}
+function pump(){ while(GH.run < 4 && GH.jobs.length){ GH.run++; GH.jobs.shift()(); } }
+// ── 狀態、輪詢 ──
+function ghStatus(){
+  var e = document.getElementById('ghS'), t = '', warn = false;
+  var old = GH.q.some(function(x){ return Date.now() - x.t > 150e3; });
+  if(GH.q.length) t = '有 '+GH.q.length+' 筆正在交給家裡的 iMac 處理…';
+  if(imacOff() || (old && GH.q.length)){
+    t = '家裡的 iMac 好像沒開'+(GH.synced ? '（上次同步 '+GH.synced.slice(5, 16)+'）' : '')+'，拍的名片會等 iMac 開機再辨識，可以照常拍、照常填備註。'; warn = true;
+  }
+  e.textContent = t; e.className = 'ghs'+(warn ? ' warn' : ''); e.style.display = t ? 'block' : 'none';
+}
+function ghAfter(){
+  ghStatus();
+  if(!cur || !$('#sheet').classList.contains('on')) return;
+  var n = ALL.filter(function(x){ return x.id === cur.id; })[0];
+  if(!n){ if(!dirty){ say('這張名片被刪掉了', 'bad'); shut(); } return; }
+  if(cur.wait && !n.wait){                       // iMac 讀好字了：沒動過的欄位直接填進來
+    F.forEach(function(x){ var k = x[0], el = $('#f-'+k); if(el && el.value.trim() === (orig.f[k] || '') && n.f[k]){ el.value = n.f[k]; orig.f[k] = n.f[k]; } });
+    $('#photos').querySelectorAll('img').forEach(function(im, i){ var p = (n.photos || [])[i]; if(p){ im.dataset.v = ver(n.id, p); hyd(im); } });
+    $('#ocr').textContent = n.ocr || '（沒有讀到字）'; $('#wait').style.display = 'none';
+    if(n.f.name && $('#stitle').textContent === '新名片') $('#stitle').textContent = n.f.name;
+    fsay(n.ocr ? '讀好字了，確認一下再按存檔' : '字沒讀出來，可以自己打', 'ok');
+    cur = Object.assign(n, {});
+  } else if(cur.wait && n.wait){ $('#wait').textContent = n.wait; }
+}
+function ghPoll(){
+  return ghList().then(function(j){ ALL = j.cards; TR = j.trash; TAGS = j.tags; paint(); sugg(); ghAfter(); }).catch(function(){});
+}
+function ghWatch(){
+  clearTimeout(GH.w);
+  if(document.hidden || !GH.tk) return;
+  var fast = GH.q.length && GH.wn < 40;
+  GH.w = setTimeout(function(){ GH.wn++; ghPoll().then(ghWatch); }, fast ? 15000 : 60000);
+}
+function ghGate(msg){
+  var g = document.getElementById('gate');
+  if(!g){
+    g = document.createElement('div'); g.id = 'gate'; g.className = 'gate';
+    g.innerHTML = '<form class="gb" id="gF" autocomplete="off"><div class="lg">'+document.querySelector('header .logo').innerHTML+'</div><h2>名片本</h2>'
+      +'<p>第一次在這支手機打開，要貼一次通行碼（github_pat_ 開頭的一長串），之後就不用再貼了。名片有客戶的電話和 Email，通行碼請不要傳給別人。</p>'
+      +'<input id="gT" type="password" placeholder="貼上通行碼" aria-label="通行碼" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="submit" id="gB">開始用</button><p class="gm" id="gM"></p></form>';
+    document.body.appendChild(g);
+    document.getElementById('gF').addEventListener('submit', function(ev){
+      ev.preventDefault(); var v = document.getElementById('gT').value.trim(), b = document.getElementById('gB'); if(!v) return;
+      GH.tk = v; b.disabled = true; b.textContent = '確認中…'; document.getElementById('gM').textContent = '';
+      ghList().then(function(){ ls('kafu-cards-tk', v); g.remove(); return load(); }).then(function(){ ghAfter(); ghWatch(); }).catch(function(e){
+        GH.tk = ''; document.getElementById('gM').textContent = (e && e.message) || '讀不到名片本'; }).then(function(){ b.disabled = false; b.textContent = '開始用'; });
+    });
+  }
+  document.getElementById('gM').textContent = msg || '';
+}
+function ghBoot(){
+  var s = document.createElement('div'); s.id = 'ghS'; s.className = 'ghs'; document.querySelector('.shoot').after(s);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+    if(n.nodeType !== 1) return; (n.matches('img[data-ph]') ? [n] : []).concat([].slice.call(n.querySelectorAll('img[data-ph]'))).forEach(hyd); }); }); })
+    .observe(document.body, {childList:true, subtree:true});
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && GH.tk){ GH.wn = 0; ghPoll().then(ghWatch); } });
+  if(!GH.tk){ $('#list').innerHTML = '<div class="empty">貼好通行碼就看得到名片</div>'; return ghGate(); }
+  load().then(function(){ ghAfter(); ghWatch(); });
+}
+</script>
+
+<script>
+const $ = s => document.querySelector(s);
+const IC = {phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>', mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>', pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>', globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>', msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M8 12h.01" /> <path d="M12 12h.01" /> <path d="M16 12h.01" /></svg>', mob:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>', plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>'};
+const F = [['name','姓名'],['title','職稱'],['company','公司'],['mobile','手機'],['phone','電話'],['email','Email'],['address','地址'],['web','網站'],['line','LINE']];
+let ALL = [], TAGS = [], TR = [], cur = null, orig = null, dirty = false, tagOn = '';
+// 照片網址：iMac 版直接讀 /cards/photo/；手機版（GitHub）換成 data-ph，由手機那層帶通行碼去讀私人 repo
+const PH = (id, n, u) => ghPH(id, n);
+const TH = c => ghTH(c);
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tcls = t => 'tg' + Math.max(0, TAGS.indexOf(t));
+
+async function call(body){ return ghCall(body); }
+function busy(t){ $('#busyt').textContent = t || ''; $('#busy').classList.toggle('on', !!t); }
+function say(s, cls){ const n = $('#note'); n.textContent = s; n.className = 'note ' + (cls || ''); }
+function fsay(s, cls){ const n = $('#fmsg'); n.textContent = s; n.className = 'msg ' + (cls || ''); }
+
+function shrink(file){
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(1, 2000 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .88));
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('這張照片讀不出來')); };
+    im.src = u;
+  });
+}
+
+// 拍一張＝一張名片；相簿一次選多張＝每張各自一張名片
+async function addFiles(files){
+  files = [...files]; if (!files.length) return;
+  let last = null;
+  for (let k = 0; k < files.length; k++) {
+    busy(files.length > 1 ? `存第 ${k+1}／${files.length} 張…` : '照片上傳中…');
+    try { const j = await call({op:'add', images:[await shrink(files[k])]}); last = j; ALL.unshift(j.card); }
+    catch (e) { busy(''); say('沒存成功：' + e.message, 'bad'); return; }
+  }
+  busy(''); paint();
+  if (files.length === 1) { openCard(last.card); fsay(last.msg, 'ok'); }
+  else say(`${files.length} 張都存好了，點開來確認資料、填備註`, 'ok');
+}
+$('#cam').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#alb').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('#back').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !cur) return;
+  busy('加背面、上傳中…');
+  try {
+    const keep = collect();
+    const j = await call({op:'photo', id:cur.id, image: await shrink(f)});
+    const was = snap(j.card);
+    // 他剛打的字留著，背面讀到的只補空格
+    for (const [k] of F) if (keep.f[k]) j.card.f[k] = keep.f[k];
+    Object.assign(j.card, {met:keep.met, case:keep.case, note:keep.note, tags:keep.tags});
+    replace(j.card); openCard(j.card, true); orig = was; fsay(j.card.wait ? '背面傳上去了，iMac 讀好字會補進空格，記得按存檔' : '背面加好了，記得按存檔', 'ok'); dirty = true;
+  } catch (err) { fsay('沒加成功：' + err.message, 'bad'); }
+  busy('');
+});
+
+function replace(c){ const i = ALL.findIndex(x => x.id === c.id); if (i >= 0) ALL[i] = c; else ALL.unshift(c); }
+
+function hay(c){ return [...Object.values(c.f || {}), c.met, c.case, c.note, (c.tags || []).join(' '), c.ocr].join(' ').toLowerCase(); }
+function paint(){
+  $('#count').firstChild.textContent = ALL.length;
+  const used = TAGS.filter(t => ALL.some(c => (c.tags || []).includes(t)));
+  $('#filters').innerHTML = ['', ...used].map(t => `<button class="chip ${t === tagOn ? 'on' : ''}" data-t="${esc(t)}">${t ? esc(t) : '全部'}</button>`).join('');
+  const q = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const L = ALL.filter(c => (!tagOn || (c.tags || []).includes(tagOn)) && q.every(w => hay(c).includes(w)));
+  $('#list').innerHTML = L.length ? L.map(c => {
+    const f = c.f || {}, d = new Date(c.t * 1000);
+    const todo = !(c.met || c.case || c.note || (c.tags || []).length);
+    return `<button class="item ${todo ? 'todo' : ''}" data-id="${c.id}"><div class="th"><img ${TH(c)} alt="" loading="lazy"></div>
+      <div class="bd"><div class="nm">${esc(f.name || (c.wait ? '讀字中…' : '（還沒填姓名）'))}${f.title ? `<small>${esc(f.title)}</small>` : ''}</div>
+      <div class="co">${esc(f.company || '')}</div>
+      <div class="mt">${(c.tags || []).map(t => `<span class="chip ${tcls(t)}">${esc(t)}</span>`).join('')}
+        ${c.met ? `<span>${esc(c.met)}</span>` : ''}${c.wait ? `<span style="color:var(--acc)">${esc(c.wait)}</span>` : todo ? '<span style="color:var(--acc)">還沒填備註</span>' : ''}<span>${d.getMonth()+1}/${d.getDate()}</span></div></div></button>`;
+  }).join('') : `<div class="empty">${ALL.length ? '找不到符合的名片' : '還沒有名片，按上面「拍名片」開始'}</div>`;
+  paintTrash();
+}
+// 最近刪除：30 天內刪掉的列在最下面，按「救回來」就回到名片本
+function paintTrash(){
+  const w = $('#trashw'); w.style.display = TR.length ? '' : 'none';
+  $('#trashn').textContent = TR.length;
+  $('#trash').innerHTML = TR.map(c => { const f = c.f || {}, d = new Date((c.dt || 0) * 1000);
+    return `<div class="tr"><div class="bd"><b>${esc(f.name || '（沒姓名）')}</b> <span>${esc(f.company || '')}</span><small>${d.getMonth()+1}/${d.getDate()} 刪的</small></div>
+      <button class="btn" type="button" data-id="${c.id}">救回來</button></div>`; }).join('');
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tagOn = b.dataset.t; paint(); } });
+$('#q').addEventListener('input', paint);
+$('#list').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) openCard(ALL.find(c => c.id === b.dataset.id)); });
+
+function act(k, v){
+  if (!v) return '';
+  const first = v.split('/')[0].trim();
+  if (k === 'mobile' || k === 'phone') return `<a href="tel:${esc(first.replace(/[^\d+#,]/g, '').replace('#', ','))}" aria-label="打電話">${k === 'mobile' ? IC.mob : IC.phone}</a>`;
+  if (k === 'email') return `<a href="mailto:${esc(v)}" aria-label="寄信">${IC.mail}</a>`;
+  if (k === 'address') return `<a href="https://maps.apple.com/?q=${encodeURIComponent(v)}" target="_blank" rel="noopener" aria-label="地圖">${IC.pin}</a>`;
+  if (k === 'web') return `<a href="${esc(/^https?:/i.test(v) ? v : 'https://' + v)}" target="_blank" rel="noopener" aria-label="打開網站">${IC.globe}</a>`;
+  return '';
+}
+function openCard(c, keepScroll){
+  cur = c; dirty = false;
+  const f = c.f || {};
+  $('#stitle').textContent = f.name || '新名片';
+  $('#photos').innerHTML = (c.photos || []).map(n => `<img ${PH(c.id, n, c.u || '')} alt="名片照片">`).join('')
+    + ((c.photos || []).length < 4 ? `<button class="addp" id="addback" type="button">${IC.plus}加背面</button>` : '');
+  $('#fields').innerHTML = F.map(([k, lb]) => `<div class="fld"><label for="f-${k}">${lb}</label>
+    <input id="f-${k}" data-k="${k}" value="${esc(f[k])}" ${['mobile','phone'].includes(k) ? 'inputmode="tel"' : k === 'email' ? 'inputmode="email" autocapitalize="off"' : ''}>${act(k, f[k])}</div>`).join('');
+  $('#tags').innerHTML = TAGS.map(t => `<button type="button" class="${(c.tags || []).includes(t) ? 'on ' + tcls(t) : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $('#met').value = c.met || ''; $('#case').value = c.case || ''; $('#memo').value = c.note || '';
+  $('#ocr').textContent = c.ocr || (c.wait ? '（還在等 iMac 讀字）' : '（沒有讀到字）');
+  $('#wait').textContent = c.wait || ''; $('#wait').style.display = c.wait ? '' : 'none';
+  orig = snap(c);
+  fsay(''); $('#sheet').classList.add('on'); $('#foot').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  if (!keepScroll) $('#sheet').scrollTop = 0;
+}
+function snap(c){
+  const f = {}; for (const [k] of F) f[k] = String((c.f || {})[k] || '').trim();
+  return {f, met: String(c.met || '').trim(), case: String(c.case || '').trim(), note: String(c.note || '').trim(), tags: [...(c.tags || [])]};
+}
+// 只送改過的欄位：三個人同時改同一張也不會互相蓋掉
+function changes(){
+  const now = collect(), o = orig || snap({}), out = {};
+  const f = {}; for (const [k] of F) if (now.f[k] !== o.f[k]) f[k] = now.f[k];
+  if (Object.keys(f).length) out.f = f;
+  for (const k of ['met', 'case', 'note']) if (now[k] !== o[k]) out[k] = now[k];
+  if (now.tags.join('|') !== o.tags.join('|')) out.tags = now.tags;
+  return out;
+}
+function collect(){
+  const f = {}; for (const [k] of F) f[k] = $('#f-' + k).value.trim();
+  return {f, met: $('#met').value.trim(), case: $('#case').value.trim(), note: $('#memo').value.trim(),
+          tags: [...document.querySelectorAll('#tags button.on')].map(b => b.dataset.t)};
+}
+function shut(){
+  if (dirty && !confirm('改的還沒存檔，確定要離開？')) return;
+  cur = null; $('#sheet').classList.remove('on'); $('#foot').classList.remove('on'); document.body.style.overflow = ''; paint();
+}
+$('#close').addEventListener('click', shut);
+$('#sheet').addEventListener('input', () => { dirty = true; fsay('還沒存檔'); });
+$('#tags').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const on = !b.classList.contains('on'); b.className = on ? 'on ' + tcls(b.dataset.t) : ''; dirty = true; fsay('還沒存檔');
+});
+$('#photos').addEventListener('click', e => {
+  if (e.target.closest('#addback')) { $('#back').click(); return; }
+  const im = e.target.closest('img'); if (im) { $('#zoom img').src = im.src; $('#zoom').classList.add('on'); }
+});
+$('#zoom').addEventListener('click', () => $('#zoom').classList.remove('on'));
+$('#trash').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  b.disabled = true;
+  try { const j = await call({op:'restore', id: b.dataset.id}); TR = TR.filter(c => c.id !== b.dataset.id); replace(j.card);
+        ALL.sort((a, c) => (c.t || 0) - (a.t || 0)); paint(); say(j.msg, 'ok'); }
+  catch (err) { say('沒救回來：' + err.message, 'bad'); b.disabled = false; }
+});
+$('#save').addEventListener('click', async () => {
+  if (!cur) return;
+  const ch = changes();
+  if (!Object.keys(ch).length) { dirty = false; fsay('沒有改東西', 'ok'); setTimeout(() => { if (!dirty) shut(); }, 400); return; }
+  $('#save').disabled = true; fsay('存檔中…');
+  try {
+    const j = await call({op:'save', id: cur.id, ...ch});
+    replace(j.card); cur = j.card; dirty = false; fsay('存好了', 'ok'); sugg();
+    $('#stitle').textContent = j.card.f.name || '新名片';
+    setTimeout(() => { if (!dirty) shut(); }, 700);
+  } catch (e) { fsay('沒存成功：' + e.message, 'bad'); }
+  $('#save').disabled = false;
+});
+$('#del').addEventListener('click', async () => {
+  if (!cur || !confirm('確定刪掉「' + ((cur.f || {}).name || '這張名片') + '」？')) return;
+  try { const j = await call({op:'del', id: cur.id}); const gone = cur; ALL = ALL.filter(c => c.id !== gone.id);
+        TR.unshift(Object.assign({}, gone, {dt: Date.now() / 1000})); dirty = false; shut(); say(j.msg, 'ok'); }
+  catch (e) { fsay('沒刪成功：' + e.message, 'bad'); }
+});
+function sugg(){
+  const met = [...new Set(ALL.map(c => c.met).filter(Boolean))], cs = [...new Set(ALL.map(c => c.case).filter(Boolean))];
+  $('#metl').innerHTML = met.map(v => `<option value="${esc(v)}">`).join('');
+  $('#casel').innerHTML = cs.map(v => `<option value="${esc(v)}">`).join('');
+}
+async function load(){
+  try { const j = await call({op:'list'}); ALL = j.cards; TAGS = j.tags; TR = j.trash || []; paint(); sugg(); }
+  catch (e) { $('#list').innerHTML = `<div class="empty">讀不到名片本：${esc(e.message)}</div>`; }
+}
+window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+ghBoot();
+</script></body></html>
