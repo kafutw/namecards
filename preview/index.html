@@ -143,6 +143,76 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 .tr{display:flex;align-items:center;gap:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 8px 8px 14px;margin-top:8px}
 .tr .bd{flex:1;min-width:0;font-size:14.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr b{color:var(--ink)} .tr small{margin-left:8px;color:var(--mu)} .tr .btn{height:38px}
+
+/* 11/28 電腦版（寬 ≥1024）他選「9 Apple 聯絡人式」：左側類型＋張數、中間依月份分組清單、右邊置中名片大圖＋圓形動作鈕。手機版不受影響 */
+.lbl,.mh,.hero,.pick{display:none}
+.filters .chip i,.filters .d{display:none}
+@media (min-width:1024px){
+  html,body{height:100%;overflow:hidden}
+  body{padding:0;background:var(--sf)}
+  .wrap{position:fixed;top:0;left:0;bottom:0;width:564px;max-width:none;margin:0;display:grid;
+    grid-template-columns:224px 340px;grid-template-rows:auto auto auto 1fr auto auto auto;
+    background:linear-gradient(90deg,var(--bg) 0 223px,var(--ln) 223px 224px,var(--sf) 224px 563px,var(--ln) 563px 564px)}
+  .wrap>header{grid-column:1;grid-row:1;margin:0;padding:20px 18px 6px;align-self:end}
+  header .logo{width:36px;height:36px;border-radius:10px} header .logo svg{width:20px;height:20px}
+  h1{font-size:18px} header p,header .n{display:none}
+  .lbl{display:block;grid-column:1;grid-row:2;font-size:11.5px;color:var(--mu);margin:12px 22px 4px;font-weight:700;letter-spacing:.06em}
+  .filters{grid-column:1;grid-row:3/5;align-self:start;flex-direction:column;margin:0;padding:0 12px;gap:1px;overflow:visible}
+  .filters .chip{height:34px;border:0;background:transparent;border-radius:8px;justify-content:space-between;padding:0 10px;font-size:14px;color:var(--ink)}
+  .filters .chip:hover{background:color-mix(in srgb,var(--pri) 7%,transparent)}
+  .filters .chip.on{background:color-mix(in srgb,var(--pri) 16%,transparent);border-color:transparent;color:var(--ink);font-weight:700}
+  .filters .chip i{display:inline;font-style:normal;font-family:var(--fn);font-size:12px;color:var(--mu);font-weight:600}
+  .filters .d{display:inline} .filters .m{display:none}
+  .shoot{grid-column:1;grid-row:5;flex-direction:column;gap:6px;padding:10px 12px 4px}
+  .shoot .btn.big{height:40px;font-size:14.5px;border-radius:10px;flex:none !important;width:100%;padding:0 !important}
+  .shoot .btn.big svg{width:18px;height:18px}
+  .ghme{grid-column:1;grid-row:6;margin:6px 16px 0;font-size:12.5px}
+  .trashw{grid-column:1;grid-row:7;margin:4px 12px 14px;max-height:40vh;overflow-y:auto}
+  .trashw summary{font-size:13px}
+  .tr{padding:6px 6px 6px 10px;gap:6px} .tr .bd{font-size:13px} .tr small{display:block;margin:0} .tr .btn{height:32px;padding:0 10px;font-size:13px}
+  .search{grid-column:2;grid-row:1;align-self:end;margin:16px 14px 4px;height:36px;border-radius:10px;background:var(--bg);border:0;padding:0 12px}
+  .search input{font-size:14.5px}
+  .note{grid-column:2;grid-row:2;margin:4px 18px 0;min-height:0;font-size:13px}
+  .ghs{grid-column:2;grid-row:3;margin:4px 14px 0;font-size:13px}
+  .list{grid-column:2;grid-row:4/-1;display:block;overflow-y:auto;min-height:0;margin:4px 0 0;padding:0 0 24px}
+  .mh{display:block;position:sticky;top:0;z-index:1;background:color-mix(in srgb,var(--sf) 94%,transparent);backdrop-filter:blur(6px);
+    font-size:12.5px;font-weight:700;color:var(--mu);padding:8px 18px 4px}
+  .item{border:0;border-radius:8px;box-shadow:none;margin:0 8px;width:calc(100% - 16px);padding:8px 10px;align-items:center;background:transparent}
+  .item:hover{background:color-mix(in srgb,var(--pri) 6%,transparent)}
+  .item .th{width:54px;height:32px;border-radius:3px;border:1px solid var(--ln)}
+  .item .thw .av{width:16px;height:16px;font-size:9px;right:-4px;bottom:-4px;border-width:1.5px}
+  .item .nm{font-size:15px} .item .nm small{display:none} .item .co{font-size:13px;color:var(--mu)} .item .mt{display:none}
+  .item.todo{border-left:0}
+  .item.todo .nm:after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:middle}
+  .item.sel{background:var(--pri)} .item.sel .nm,.item.sel .co{color:var(--onpri)}
+  .list .empty{padding:28px 18px}
+  .sheet{left:564px;padding:30px 40px 110px;background:var(--sf)}
+  .sheet .in{max-width:680px}
+  .sheet .bar{display:none}
+  .photos{justify-content:center;overflow:visible;flex-wrap:wrap}
+  .photos img{height:190px;max-width:46%;border-radius:6px;box-shadow:0 6px 22px rgba(20,60,50,.16);border:0}
+  .photos .addp{height:190px;min-width:90px}
+  .hero{display:block;text-align:center;margin:18px 0 6px}
+  .hero .hnm{font-size:30px;font-weight:700;color:var(--ink);line-height:1.3}
+  .hero .hti{font-size:15px;color:var(--mu)}
+  .hacts{display:flex;justify-content:center;gap:12px;margin:16px 0 8px}
+  .ha{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;padding:10px 0 8px;border-radius:12px;background:var(--bg);color:var(--pri);text-decoration:none;font-size:12px}
+  .ha:hover{background:var(--sf2)} .ha svg{width:22px;height:22px} .ha.off{opacity:.35;color:var(--mu);pointer-events:none}
+  .bym{justify-content:center;margin:6px 0 14px}
+  .wait{text-align:center}
+  .sec{border:0;box-shadow:none;border-top:1px solid var(--ln);border-radius:0;padding:4px 0;margin-top:8px}
+  .sec h3{display:none}
+  .fld{border-bottom:0;min-height:40px}
+  .fld label{width:84px;text-align:right;padding-right:6px;font-size:13px}
+  .fld input,.fld textarea{padding:8px 0;font-size:15px}
+  .fld a{width:30px;height:30px;background:transparent}
+  .fld.col{flex-direction:row;align-items:flex-start} .fld.col label{width:84px;padding-top:12px}
+  .tags{padding:6px 0}
+  .foot{left:564px} .foot .in{max-width:680px}
+  .pick{display:grid;place-items:center;position:fixed;top:0;left:564px;right:0;bottom:0;color:var(--mu);font-size:15px;text-align:center}
+  .pick svg{width:40px;height:40px;display:block;margin:0 auto 10px;opacity:.5}
+  .sheet.on ~ .pick{display:none}
+}
 </style></head><body><div class="wrap">
 <header><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2" /> <path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /> <path d="M8 2v2" /> <circle cx="12" cy="11" r="3" /> <rect x="3" y="4" width="18" height="18" rx="2" /></svg></div><div><h1>名片本</h1><p>客戶名片拍了就存，家裡 iMac 自動讀字</p></div>
   <div class="n" id="count">–<small>張名片</small></div></header>
@@ -159,6 +229,7 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 <div class="note" id="note"></div>
 
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input id="q" type="search" placeholder="搜姓名、公司、在哪認識、合作案、備註…" autocomplete="off"></div>
+<div class="lbl">客戶類型</div>
 <div class="filters" id="filters"></div>
 <div class="list" id="list"><div class="empty">讀取中…</div></div>
 <details class="trashw" id="trashw" style="display:none"><summary>最近刪除（<span id="trashn">0</span>）</summary><div id="trash"></div></details>
@@ -167,6 +238,7 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 <div class="sheet" id="sheet"><div class="in">
   <div class="bar"><button class="icon" id="close" aria-label="回名片本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><h2 id="stitle">名片</h2></div>
   <div class="photos" id="photos"></div>
+  <div class="hero" id="hero"></div>
   <div class="bym" id="bym" style="display:none"></div>
   <div class="wait" id="wait" style="display:none"></div>
   <div class="sec"><h3>名片上的資料</h3><div id="fields"></div></div>
@@ -180,6 +252,7 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
   <div style="margin-top:18px;text-align:center"><button class="btn danger" id="del" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>刪掉這張名片</button></div>
   <datalist id="metl"></datalist><datalist id="casel"></datalist>
 </div></div>
+<div class="pick" id="pick"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v2" /> <path d="M7 22v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2" /> <path d="M8 2v2" /> <circle cx="12" cy="11" r="3" /> <rect x="3" y="4" width="18" height="18" rx="2" /></svg>點左邊一張名片</div></div>
 <div class="foot" id="foot"><div class="in"><div class="msg" id="fmsg"></div><button class="btn pri" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>存檔</button></div></div>
 <div class="step" id="step"><div class="in">
   <div class="bar"><button class="icon" id="stepx" type="button" aria-label="取消"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button></div>
@@ -364,7 +437,7 @@ function ghAfter(){
   ghStatus();
   if(!cur || !$('#sheet').classList.contains('on')) return;
   var n = ALL.filter(function(x){ return x.id === cur.id; })[0];
-  if(!n){ if(!dirty){ say('這張名片被刪掉了', 'bad'); shut(); } return; }
+  if(!n){ if(!dirty){ say('這張名片被刪掉了', 'bad'); shut(true); } return; }
   if(cur.wait && !n.wait){                       // iMac 讀好字了：沒動過的欄位直接填進來
     F.forEach(function(x){ var k = x[0], el = $('#f-'+k); if(el && el.value.trim() === (orig.f[k] || '') && n.f[k]){ el.value = n.f[k]; orig.f[k] = n.f[k]; } });
     $('#photos').querySelectorAll('img').forEach(function(im, i){ var p = (n.photos || [])[i]; if(p){ im.dataset.v = ver(n.id, p); hyd(im); } });
@@ -443,6 +516,7 @@ const PH = (id, n, u) => ghPH(id, n);
 const TH = c => ghTH(c);
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tcls = t => 'tg' + Math.max(0, TAGS.indexOf(t));
+const wide = () => matchMedia('(min-width:1024px)').matches;   // 11/28 電腦版：右邊一直開著一張名片
 
 async function call(body){ return ghCall(body); }
 function busy(t){ $('#busyt').textContent = t || ''; $('#busy').classList.toggle('on', !!t); }
@@ -536,13 +610,15 @@ function hay(c){ return [...Object.values(c.f || {}), c.met, c.case, c.note, (c.
 function paint(){
   $('#count').firstChild.textContent = ALL.length;
   const used = TAGS.filter(t => ALL.some(c => (c.tags || []).includes(t)));
-  $('#filters').innerHTML = ['', ...used].map(t => `<button class="chip ${t === tagOn ? 'on' : ''}" data-t="${esc(t)}">${t ? esc(t) : '全部'}</button>`).join('');
+  $('#filters').innerHTML = ['', ...used].map(t => `<button class="chip ${t === tagOn ? 'on' : ''}" data-t="${esc(t)}">${t ? esc(t) : '<span class="m">全部</span><span class="d">所有名片</span>'}<i>${t ? ALL.filter(c => (c.tags || []).includes(t)).length : ALL.length}</i></button>`).join('');
   const q = $('#q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const L = ALL.filter(c => (!tagOn || (c.tags || []).includes(tagOn)) && q.every(w => hay(c).includes(w)));
+  let mon = '';
   $('#list').innerHTML = L.length ? L.map(c => {
     const f = c.f || {}, d = new Date(c.t * 1000);
+    const mk = (d.getMonth()+1) + ' 月', mh = mk !== mon ? `<div class="mh">${mk}</div>` : ''; mon = mk;
     const todo = !(c.met || c.case || c.note || (c.tags || []).length);
-    return `<button class="item ${todo ? 'todo' : ''}" data-id="${c.id}"><div class="thw"><div class="th"><img ${TH(c)} alt="" loading="lazy"></div>${av(c.by)}</div>
+    return `${mh}<button class="item ${todo ? 'todo' : ''}${cur && cur.id === c.id ? ' sel' : ''}" data-id="${c.id}"><div class="thw"><div class="th"><img ${TH(c)} alt="" loading="lazy"></div>${av(c.by)}</div>
       <div class="bd"><div class="nm">${esc(f.name || (c.wait ? '讀字中…' : '（還沒填姓名）'))}${f.title ? `<small>${esc(f.title)}</small>` : ''}</div>
       <div class="co">${esc(f.company || '')}</div>
       <div class="mt">${(c.tags || []).map(t => `<span class="chip ${tcls(t)}">${esc(t)}</span>`).join('')}
@@ -560,7 +636,12 @@ function paintTrash(){
 }
 $('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tagOn = b.dataset.t; paint(); } });
 $('#q').addEventListener('input', paint);
-$('#list').addEventListener('click', e => { const b = e.target.closest('.item'); if (b) openCard(ALL.find(c => c.id === b.dataset.id)); });
+$('#list').addEventListener('click', e => { const b = e.target.closest('.item'); if (!b) return;
+  if (dirty && cur && cur.id !== b.dataset.id && !confirm('改的還沒存檔，確定要換一張？')) return;
+  openCard(ALL.find(c => c.id === b.dataset.id)); });
+// 電腦版正在改一張時按新增：先問一下（手機版改名片時蓋著整頁，按不到這兩顆）
+for (const id of ['#cam', '#alb']) document.querySelector(`label[for="${id.slice(1)}"]`).addEventListener('click', e => {
+  if (dirty && !confirm('正在改的名片還沒存檔，新名片存好會換過去，確定？')) e.preventDefault(); });
 
 function act(k, v){
   if (!v) return '';
@@ -571,10 +652,18 @@ function act(k, v){
   if (k === 'web') return `<a href="${esc(/^https?:/i.test(v) ? v : 'https://' + v)}" target="_blank" rel="noopener" aria-label="打開網站">${IC.globe}</a>`;
   return '';
 }
+function hero(c){
+  const f = c.f || {};
+  const A = [['mobile','手機',IC.mob],['phone','電話',IC.phone],['email','寄信',IC.mail],['address','地圖',IC.pin],['web','網站',IC.globe]];
+  $('#hero').innerHTML = `<div class="hnm">${esc(f.name || '新名片')}</div><div class="hti">${esc([f.title, f.company].filter(Boolean).join(' · '))}</div>`
+    + `<div class="hacts">${A.map(([k, lb, ic]) => { const h = (act(k, f[k] || '').match(/href="([^"]*)"/) || [])[1];
+      return h ? `<a class="ha" href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${ic}${lb}</a>` : `<span class="ha off">${ic}${lb}</span>`; }).join('')}</div>`;
+}
 function openCard(c, keepScroll){
   cur = c; dirty = false;
   const f = c.f || {};
   $('#stitle').textContent = f.name || '新名片';
+  hero(c); document.querySelectorAll('#list .item').forEach(b => b.classList.toggle('sel', b.dataset.id === c.id));
   $('#photos').innerHTML = (c.photos || []).map(n => `<img ${PH(c.id, n, c.u || '')} alt="名片照片">`).join('')
     + ((c.photos || []).length < 4 ? `<button class="addp" id="addback" type="button">${IC.plus}加背面</button>` : '');
   const by = PEOPLE.indexOf(c.by) >= 0;
@@ -610,8 +699,9 @@ function collect(){
   return {f, met: $('#met').value.trim(), case: $('#case').value.trim(), note: $('#memo').value.trim(),
           tags: [...document.querySelectorAll('#tags button.on')].map(b => b.dataset.t)};
 }
-function shut(){
+function shut(force){
   if (dirty && !confirm('改的還沒存檔，確定要離開？')) return;
+  if (!force && wide() && cur && $('#sheet').classList.contains('on')) { dirty = false; paint(); return; }
   cur = null; $('#sheet').classList.remove('on'); $('#foot').classList.remove('on'); document.body.style.overflow = ''; paint();
 }
 $('#close').addEventListener('click', shut);
@@ -640,7 +730,7 @@ $('#save').addEventListener('click', async () => {
   try {
     const j = await call({op:'save', id: cur.id, ...ch});
     replace(j.card); cur = j.card; dirty = false; fsay('存好了', 'ok'); sugg();
-    $('#stitle').textContent = j.card.f.name || '新名片';
+    $('#stitle').textContent = j.card.f.name || '新名片'; hero(j.card);
     setTimeout(() => { if (!dirty) shut(); }, 700);
   } catch (e) { fsay('沒存成功：' + e.message, 'bad'); }
   $('#save').disabled = false;
@@ -648,7 +738,7 @@ $('#save').addEventListener('click', async () => {
 $('#del').addEventListener('click', async () => {
   if (!cur || !confirm('確定刪掉「' + ((cur.f || {}).name || '這張名片') + '」？')) return;
   try { const j = await call({op:'del', id: cur.id}); const gone = cur; ALL = ALL.filter(c => c.id !== gone.id);
-        TR.unshift(Object.assign({}, gone, {dt: Date.now() / 1000})); dirty = false; shut(); say(j.msg, 'ok'); }
+        TR.unshift(Object.assign({}, gone, {dt: Date.now() / 1000})); dirty = false; shut(true); say(j.msg, 'ok'); }
   catch (e) { fsay('沒刪成功：' + e.message, 'bad'); }
 });
 function sugg(){
@@ -657,7 +747,8 @@ function sugg(){
   $('#casel').innerHTML = cs.map(v => `<option value="${esc(v)}">`).join('');
 }
 async function load(){
-  try { const j = await call({op:'list'}); ALL = j.cards; TAGS = j.tags; TR = j.trash || []; paint(); sugg(); }
+  try { const j = await call({op:'list'}); ALL = j.cards; TAGS = j.tags; TR = j.trash || []; paint(); sugg();
+        if (wide() && !cur && ALL.length) openCard(ALL[0]); }
   catch (e) { $('#list').innerHTML = `<div class="empty">讀不到名片本：${esc(e.message)}</div>`; }
 }
 window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
