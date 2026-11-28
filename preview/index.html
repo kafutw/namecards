@@ -70,6 +70,27 @@ header .n small{display:block;font-family:var(--ff);font-size:12px;font-weight:4
 .item .mt{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--mu);flex-wrap:wrap}
 .item .mt .chip{padding:0 8px;font-size:12px}
 .item.todo{border-left:4px solid var(--acc)}
+/* 11/28 誰新增：縮圖角落圓章（他選 3），卡夫卡藍、小臻橘、太太綠 */
+.thw{position:relative;flex:none}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:700;line-height:1;color:#fff;flex:none}
+.thw .av{position:absolute;right:-5px;bottom:-5px;border:2px solid var(--sf)}
+.av.p0{background:#2f6fb5} .av.p1{background:#e07b2e} .av.p2{background:#1f8a70}
+.bym{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 2px 0;font-size:13.5px;color:var(--mu)}
+/* 11/28 拍完正面接著拍背面（他選 4） */
+.step{position:fixed;inset:0;z-index:25;background:var(--bg);display:none;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+.step.on{display:block}
+.step .in{max-width:460px;margin:0 auto;text-align:center}
+.step .bar{justify-content:flex-start}
+.step .fr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 14px}
+.step .fr img{max-width:min(78vw,340px);max-height:30vh;border-radius:12px;border:1px solid var(--ln);background:var(--sf2);object-fit:contain}
+.step .fr.many img{max-width:30vw;max-height:18vh}
+.step .ok{color:var(--ok);font-size:17px;font-weight:700;margin:4px 0 2px}
+.step p{margin:0 0 18px;font-size:15px;color:var(--mu)}
+.step .btn.big{display:flex;width:100%;flex:none}
+.step .btn.big + .btn.big{margin-top:10px}
+.step .sm{margin-top:14px;background:transparent;border:0;color:var(--tx);font:inherit;font-size:16px;text-decoration:underline;text-underline-offset:3px;padding:10px;cursor:pointer}
+.step .tiny{margin-top:4px;font-size:13px;color:var(--mu)}
 .empty{color:var(--mu);font-size:14px;text-align:center;padding:28px 10px}
 input[type=file]{display:none}
 /* 編輯面板 */
@@ -133,6 +154,8 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 <input type="file" id="cam" accept="image/*" capture="environment">
 <input type="file" id="alb" accept="image/*" multiple>
 <input type="file" id="back" accept="image/*" capture="environment">
+<input type="file" id="cam2" accept="image/*" capture="environment">
+<input type="file" id="alb2" accept="image/*">
 <div class="note" id="note"></div>
 
 <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg><input id="q" type="search" placeholder="搜姓名、公司、在哪認識、合作案、備註…" autocomplete="off"></div>
@@ -144,6 +167,7 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 <div class="sheet" id="sheet"><div class="in">
   <div class="bar"><button class="icon" id="close" aria-label="回名片本"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button><h2 id="stitle">名片</h2></div>
   <div class="photos" id="photos"></div>
+  <div class="bym" id="bym" style="display:none"></div>
   <div class="wait" id="wait" style="display:none"></div>
   <div class="sec"><h3>名片上的資料</h3><div id="fields"></div></div>
   <div class="sec"><h3>備註紀錄</h3>
@@ -157,6 +181,11 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
   <datalist id="metl"></datalist><datalist id="casel"></datalist>
 </div></div>
 <div class="foot" id="foot"><div class="in"><div class="msg" id="fmsg"></div><button class="btn pri" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>存檔</button></div></div>
+<div class="step" id="step"><div class="in">
+  <div class="bar"><button class="icon" id="stepx" type="button" aria-label="取消"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button></div>
+  <div class="fr" id="stepfr"></div>
+  <div id="stepb"></div>
+</div></div>
 <div class="zoom" id="zoom"><img alt=""></div>
 <div class="busy" id="busy"><div><span class="spin"></span><span id="busyt">處理中…</span></div></div>
 
@@ -176,12 +205,19 @@ details pre{white-space:pre-wrap;font-family:inherit;background:var(--sf);border
 .gate .gm{margin:12px 0 0;color:var(--bad);font-size:14.5px;min-height:1em}
 .ghs{margin:10px 4px 0;font-size:14px;color:var(--mu);display:none}
 .ghs.warn{color:var(--warn);background:var(--warnbg);padding:10px 14px;border-radius:12px}
+/* 11/28 這支手機是誰的（標誰新增） */
+.gate .who{display:grid;gap:10px;margin-top:4px}
+.gate .who button{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--sf2);color:var(--ink);border:1px solid var(--ln)}
+.gate .who .av{width:28px;height:28px;font-size:14px}
+.ghme{margin:14px 4px 0;font-size:13.5px;color:var(--mu);display:flex;align-items:center;gap:6px}
+.ghme button{border:0;background:transparent;color:var(--pri);font:inherit;font-size:13.5px;text-decoration:underline;padding:4px;cursor:pointer}
 </style>
 <script>
 var GH = {repo:'kafutw/namecards-data', tk:'', q:[], applied:[], synced:'', errs:[], blob:{}, got:{}, jobs:[], run:0, wn:0, seen:{}};
 var GIF = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
 GH.tk = ls('kafu-cards-tk') || '';
+GH.by = ls('kafu-cards-by') || '';
 try{ GH.q = JSON.parse(ls('kafu-cards-q') || '[]') || []; }catch(e){ GH.q = []; }
 function ghSaveQ(){ ls('kafu-cards-q', JSON.stringify(GH.q)); }
 function b64(s){ var b = new TextEncoder().encode(s), x = ''; for(var i = 0; i < b.length; i++) x += String.fromCharCode(b[i]); return btoa(x); }
@@ -216,7 +252,7 @@ function cl(x){ return JSON.parse(JSON.stringify(x)); }
 function mk(req, t, c){
   if(req.op === 'add'){
     var f = {}; F.forEach(function(x){ f[x[0]] = ''; });
-    return {id:req.id, t:t / 1000, u:t / 1000, photos:req.images.map(function(_, i){ return i + 1; }), f:f, met:'', tags:[], 'case':'', note:'', ocr:'', pv:{}, wait:waitMsg(t)};
+    return {id:req.id, t:t / 1000, u:t / 1000, photos:req.images.map(function(_, i){ return i + 1; }), f:f, met:'', tags:[], 'case':'', note:'', ocr:'', pv:{}, wait:waitMsg(t), by:req.by || ''};
   }
   if(!c) return null;
   c = cl(c);
@@ -225,6 +261,7 @@ function mk(req, t, c){
     if(req.f) for(var k in req.f) c.f[k] = req.f[k];
     ['met', 'case', 'note', 'tags'].forEach(function(k){ if(k in req) c[k] = req[k]; });
   }
+  if(req.by && req.op !== 'del' && req.op !== 'restore') c.eby = req.by;
   c.u = t / 1000;
   return c;
 }
@@ -254,7 +291,9 @@ function ghList(){
 async function ghCall(b){
   if(!GH.tk){ ghGate(); throw new Error('還沒貼通行碼'); }
   if(b.op === 'list') return ghList();
-  var t = Date.now(), base = t+'-'+Math.random().toString(36).slice(2, 8), req = {op:b.op, id:b.id, at:t};
+  if(PEOPLE.indexOf(GH.by) < 0){ ghWho(); throw new Error('先選這支手機是誰的'); }
+  var t = Date.now(), base = t+'-'+Math.random().toString(36).slice(2, 8), req = {op:b.op, id:b.id, at:t, by:GH.by};
+  if(b.scan) req.scan = 1;
   var c = ALL.filter(function(x){ return x.id === b.id; })[0] || TR.filter(function(x){ return x.id === b.id; })[0];
   if(b.op !== 'add' && !c) throw new Error('找不到這張名片，可能別人刪掉了');
   if(b.op === 'add'){
@@ -355,11 +394,28 @@ function ghGate(msg){
     document.getElementById('gF').addEventListener('submit', function(ev){
       ev.preventDefault(); var v = document.getElementById('gT').value.trim(), b = document.getElementById('gB'); if(!v) return;
       GH.tk = v; b.disabled = true; b.textContent = '確認中…'; document.getElementById('gM').textContent = '';
-      ghList().then(function(){ ls('kafu-cards-tk', v); g.remove(); return load(); }).then(function(){ ghAfter(); ghWatch(); }).catch(function(e){
+      ghList().then(function(){ ls('kafu-cards-tk', v); g.remove(); if(PEOPLE.indexOf(GH.by) < 0) ghWho(); return load(); }).then(function(){ ghAfter(); ghWatch(); }).catch(function(e){
         GH.tk = ''; document.getElementById('gM').textContent = (e && e.message) || '讀不到名片本'; }).then(function(){ b.disabled = false; b.textContent = '開始用'; });
     });
   }
   document.getElementById('gM').textContent = msg || '';
+}
+// 這支手機是誰的：選一次記在手機裡，之後新增、修改都標這個人（頁面最下面可以換）
+function ghWho(){
+  if(document.getElementById('gWho')) return;
+  var g = document.createElement('div'); g.id = 'gWho'; g.className = 'gate';
+  g.innerHTML = '<div class="gb"><div class="lg">'+document.querySelector('header .logo').innerHTML+'</div><h2>這支手機是誰的？</h2>'
+    +'<p>選一次就好。之後在這支手機新增的名片，會標上是誰新增的。</p><div class="who">'
+    +PEOPLE.map(function(p){ return '<button type="button" data-p="'+p+'">'+av(p)+p+'</button>'; }).join('')+'</div></div>';
+  document.body.appendChild(g);
+  g.addEventListener('click', function(e){ var b = e.target.closest('button[data-p]'); if(!b) return;
+    GH.by = b.dataset.p; ls('kafu-cards-by', GH.by); g.remove(); ghMe(); say('好，這支手機是'+GH.by+'的', 'ok'); });
+}
+function ghMe(){
+  var e = document.getElementById('ghMe');
+  if(!e){ e = document.createElement('div'); e.id = 'ghMe'; e.className = 'ghme'; document.querySelector('.wrap').appendChild(e);
+    e.addEventListener('click', function(ev){ if(ev.target.closest('button')) ghWho(); }); }
+  e.innerHTML = PEOPLE.indexOf(GH.by) < 0 ? '' : av(GH.by)+'<span>這支手機是'+GH.by+'的</span><button type="button">換人</button>';
 }
 function ghBoot(){
   var s = document.createElement('div'); s.id = 'ghS'; s.className = 'ghs'; document.querySelector('.shoot').after(s);
@@ -367,14 +423,19 @@ function ghBoot(){
     if(n.nodeType !== 1) return; (n.matches('img[data-ph]') ? [n] : []).concat([].slice.call(n.querySelectorAll('img[data-ph]'))).forEach(hyd); }); }); })
     .observe(document.body, {childList:true, subtree:true});
   document.addEventListener('visibilitychange', function(){ if(!document.hidden && GH.tk){ GH.wn = 0; ghPoll().then(ghWatch); } });
+  ghMe();
   if(!GH.tk){ $('#list').innerHTML = '<div class="empty">貼好通行碼就看得到名片</div>'; return ghGate(); }
+  if(PEOPLE.indexOf(GH.by) < 0) ghWho();
   load().then(function(){ ghAfter(); ghWatch(); });
 }
 </script>
 
 <script>
 const $ = s => document.querySelector(s);
-const IC = {phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>', mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>', pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>', globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>', msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M8 12h.01" /> <path d="M12 12h.01" /> <path d="M16 12h.01" /></svg>', mob:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>', plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>'};
+const IC = {phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></svg>', mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></svg>', pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>', globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg>', msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M8 12h.01" /> <path d="M12 12h.01" /> <path d="M16 12h.01" /></svg>', mob:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg>', plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>', cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg>', img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></svg>'};
+const PEOPLE = ['卡夫卡', '小臻', '太太'];
+const av = p => PEOPLE.indexOf(p) < 0 ? '' : `<span class="av p${PEOPLE.indexOf(p)}" title="${esc(p)}新增">${esc(p === '小臻' ? '臻' : p[0])}</span>`;
+const md = t => { const d = new Date((t || 0) * 1000); return `${d.getMonth()+1}/${d.getDate()}`; };
 const F = [['name','姓名'],['title','職稱'],['company','公司'],['mobile','手機'],['phone','電話'],['email','Email'],['address','地址'],['web','網站'],['line','LINE']];
 let ALL = [], TAGS = [], TR = [], cur = null, orig = null, dirty = false, tagOn = '';
 // 照片網址：iMac 版直接讀 /cards/photo/；手機版（GitHub）換成 data-ph，由手機那層帶通行碼去讀私人 repo
@@ -403,27 +464,63 @@ function shrink(file){
   });
 }
 
-// 拍一張＝一張名片；相簿一次選多張＝每張各自一張名片
-async function addFiles(files){
-  files = [...files]; if (!files.length) return;
+// 11/28 他：「要有正反面，不能只給我一個」→ 拍完正面馬上接著拍背面，兩面存成同一張名片
+// 相簿：選一張＝當正面、接著選背面；選兩張以上＝問要不要兩張一組（正面、背面）
+async function addCards(groups){
+  if (!groups.length) return;
   let last = null;
-  for (let k = 0; k < files.length; k++) {
-    busy(files.length > 1 ? `存第 ${k+1}／${files.length} 張…` : '照片上傳中…');
-    try { const j = await call({op:'add', images:[await shrink(files[k])]}); last = j; ALL.unshift(j.card); }
+  for (let k = 0; k < groups.length; k++) {
+    busy(groups.length > 1 ? `存第 ${k+1}／${groups.length} 張…` : '照片上傳中…');
+    try { const j = await call({op:'add', images:groups[k], scan:1}); last = j; ALL.unshift(j.card); }
     catch (e) { busy(''); say('沒存成功：' + e.message, 'bad'); return; }
   }
   busy(''); paint();
-  if (files.length === 1) { openCard(last.card); fsay(last.msg, 'ok'); }
-  else say(`${files.length} 張都存好了，點開來確認資料、填備註`, 'ok');
+  if (groups.length === 1) { openCard(last.card); fsay(last.msg, 'ok'); }
+  else say(`${groups.length} 張名片都存好了，點開來確認資料、填備註`, 'ok');
 }
-$('#cam').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-$('#alb').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+let FRONT = null, PICK = [];
+function stepShut(){ FRONT = null; PICK = []; $('#step').classList.remove('on'); document.body.style.overflow = ''; }
+function stepBack(front, fromAlbum){
+  FRONT = front;
+  $('#stepfr').className = 'fr'; $('#stepfr').innerHTML = `<img src="${front}" alt="正面">`;
+  $('#stepb').innerHTML = `<div class="ok">正面${fromAlbum ? '選好' : '拍好'}了</div><p>${fromAlbum ? '接著選這張名片的背面' : '把名片翻過來，接著拍背面'}</p>`
+    + (fromAlbum ? `<label class="btn pri big" for="alb2">${IC.img}選背面</label>`
+                 : `<label class="btn pri big" for="cam2">${IC.cam}拍背面</label>`)
+    + `<button class="sm" id="noback" type="button">這張沒有背面</button><div class="tiny">兩面會存成同一張名片</div>`;
+  $('#step').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+function stepPair(urls){
+  PICK = urls;
+  $('#stepfr').className = 'fr many'; $('#stepfr').innerHTML = urls.map((u, i) => `<img src="${u}" alt="第 ${i+1} 張">`).join('');
+  const n = Math.ceil(urls.length / 2);
+  $('#stepb').innerHTML = `<div class="ok">選了 ${urls.length} 張照片</div><p>照選的順序兩張一組（正面、背面）嗎？</p>`
+    + `<button class="btn pri big" id="pairy" type="button">兩張一組，存成 ${n} 張名片</button>`
+    + `<button class="btn big" id="pairn" type="button">每張各自一張名片（${urls.length} 張）</button>`;
+  $('#step').classList.add('on'); document.body.style.overflow = 'hidden';
+}
+async function shrinkAll(files){
+  busy('照片處理中…');
+  try { const out = []; for (const f of files) out.push(await shrink(f)); return out; }
+  catch (e) { say(e.message, 'bad'); return null; } finally { busy(''); }
+}
+$('#cam').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const u = await shrinkAll([f]); if (u) stepBack(u[0], false); });
+$('#alb').addEventListener('change', async e => { const fs = [...e.target.files]; e.target.value = ''; if (!fs.length) return;
+  const u = await shrinkAll(fs); if (!u) return; if (u.length === 1) stepBack(u[0], true); else stepPair(u); });
+for (const id of ['#cam2', '#alb2']) $(id).addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !FRONT) return;
+  const u = await shrinkAll([f]); if (!u) return; const g = [FRONT, u[0]]; stepShut(); addCards([g]); });
+$('#step').addEventListener('click', e => {
+  if (e.target.closest('#stepx')) { stepShut(); return; }
+  if (e.target.closest('#noback')) { const g = [FRONT]; stepShut(); addCards([g]); return; }
+  if (e.target.closest('#pairy')) { const g = []; for (let i = 0; i < PICK.length; i += 2) g.push(PICK.slice(i, i + 2)); stepShut(); addCards(g); return; }
+  if (e.target.closest('#pairn')) { const g = PICK.map(u => [u]); stepShut(); addCards(g); }
+});
 $('#back').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f || !cur) return;
   busy('加背面、上傳中…');
   try {
     const keep = collect();
-    const j = await call({op:'photo', id:cur.id, image: await shrink(f)});
+    const j = await call({op:'photo', id:cur.id, image: await shrink(f), scan:1});
     const was = snap(j.card);
     // 他剛打的字留著，背面讀到的只補空格
     for (const [k] of F) if (keep.f[k]) j.card.f[k] = keep.f[k];
@@ -445,7 +542,7 @@ function paint(){
   $('#list').innerHTML = L.length ? L.map(c => {
     const f = c.f || {}, d = new Date(c.t * 1000);
     const todo = !(c.met || c.case || c.note || (c.tags || []).length);
-    return `<button class="item ${todo ? 'todo' : ''}" data-id="${c.id}"><div class="th"><img ${TH(c)} alt="" loading="lazy"></div>
+    return `<button class="item ${todo ? 'todo' : ''}" data-id="${c.id}"><div class="thw"><div class="th"><img ${TH(c)} alt="" loading="lazy"></div>${av(c.by)}</div>
       <div class="bd"><div class="nm">${esc(f.name || (c.wait ? '讀字中…' : '（還沒填姓名）'))}${f.title ? `<small>${esc(f.title)}</small>` : ''}</div>
       <div class="co">${esc(f.company || '')}</div>
       <div class="mt">${(c.tags || []).map(t => `<span class="chip ${tcls(t)}">${esc(t)}</span>`).join('')}
@@ -480,6 +577,10 @@ function openCard(c, keepScroll){
   $('#stitle').textContent = f.name || '新名片';
   $('#photos').innerHTML = (c.photos || []).map(n => `<img ${PH(c.id, n, c.u || '')} alt="名片照片">`).join('')
     + ((c.photos || []).length < 4 ? `<button class="addp" id="addback" type="button">${IC.plus}加背面</button>` : '');
+  const by = PEOPLE.indexOf(c.by) >= 0;
+  $('#bym').innerHTML = by || c.eby ? (by ? `${av(c.by)}<span>${esc(c.by)}新增 ${md(c.t)}</span>` : '')
+    + (c.eby ? `${by ? '<span>·</span>' : ''}<span>${esc(c.eby)}最後修改 ${md(c.u)}</span>` : '') : '';
+  $('#bym').style.display = $('#bym').innerHTML ? '' : 'none';
   $('#fields').innerHTML = F.map(([k, lb]) => `<div class="fld"><label for="f-${k}">${lb}</label>
     <input id="f-${k}" data-k="${k}" value="${esc(f[k])}" ${['mobile','phone'].includes(k) ? 'inputmode="tel"' : k === 'email' ? 'inputmode="email" autocapitalize="off"' : ''}>${act(k, f[k])}</div>`).join('');
   $('#tags').innerHTML = TAGS.map(t => `<button type="button" class="${(c.tags || []).includes(t) ? 'on ' + tcls(t) : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
